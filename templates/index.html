@@ -1,0 +1,203 @@
+<html>
+    <title>
+        FaceFind
+    </title>
+    <link rel="stylesheet" href="static/index.css">
+    <body>
+
+        <div class="page">
+            <header>
+                <div id="header-box">
+
+                </div>
+            </header>
+
+            <div id="total-sections">
+                    <div class="title-and-paragraph-text">
+                        <p class="title-text">
+                            FaceFind
+                        </p>
+                        <p class="paragraph-text">
+                            Upload a reference photo of yourself and any 
+                            number of photos.<br>The AI scans each image and 
+                            surfaces only the ones you appear in
+                        </p>
+                    </div>
+
+                <!-- UPLOADING SEARCH IMAGES FOR COMPARISON -->
+                <div class="uploading-and-match-section">
+                    <div id="uploading-section">
+                        <div id="reference-image-section">
+                            <form method="POST" enctype="multipart/form-data">
+                                <input type="file" id="reference-image" name="reference-image" accept="image/*"hidden>
+                                <div class="reference-outer-upload-box">
+                                    <div class="reference-upload-title-container">
+                                        <img src="../static/icons/person_icon.png" class="reference-upload-box-picture">
+                                        <div class="upload-box-text">REFERENCE PHOTO</div>
+                                    </div>
+                                    <!-- HEIGHTS
+                                    
+                                        start: 344
+                                    
+                                    -->
+                                    <div class="reference-image-container" id="reference-image-container">
+                                        <label id="reference-image-choose-files" class="clickable reference-upload-box" for="reference-image">
+                                            <img src="../static/icons/upload.png" class="picture">
+                                            <div class="upload-box-text">Upload a clear photo<br>of your face</div>
+                                        </label>
+                                        <div id="reference-image-showcase-container" hidden>
+                                            <!-- <img id="reference-image-overlay-x" class="overlay-x non-matched-photos-title-icon clickable" src="../static/icons/x_icon.png"> -->
+                                            <!-- <img class="reference-image-showcase" src="NoahSelfie0.jpg"> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+
+                        <!-- UPLOADING SEARCH IMAGES -->
+                        <div id="search-image-section">
+                            <form method="POST" enctype="multipart/form-data">
+                                <input type="file" name="search-images" id="search-images" accept="image/*" multiple hidden>
+                                <!-- outer-upload-box: add 75px per row added in gallery -->
+                                <div class="search-outer-upload-box" id="search-outer-upload-box">
+                                    <div class="search-upload-title-container">
+                                        <img src="../static/icons/multiple_images.png" class="search-upload-box-picture picture">
+                                        <div class="upload-box-text">GROUP PHOTOS</div>
+                                    </div>
+                                    <!-- HEIGHTS
+                                        
+                                        search-image-container:
+                                            start: 84
+                                        
+                                        outer-upload-box: add 80 per row added in gallery
+                                            start: 140
+                                            row: 215
+                                            add 80 per row added in gallery
+
+                                    
+                                    -->
+                                    <div id="search-image-upload-container" class="search-image-container">
+                                        <label id="search-images-choose-files" class="clickable search-upload-box" for="search-images">
+                                                <img src="../static/icons/upload.png" class="picture">
+                                                <p class="upload-box-text">Add photos</p>
+                                        </label>
+                                    </div>
+                                    <div id="search-image-gallery-container" hidden>
+                                        <div id="search-image-gallery">
+                                            <!-- <div id="search-image-gallery-cell-0" class="search-image-gallery-cell">
+                                                <img class="search-image-gallery-image" src="../pictures/Noah4Group0.jpg">
+                                                <img id="search-image-gallery-cell-0-x-icon" src="../static/icons/x_icon.png" class="search-gallery-overlay-x clickable">
+                                            </div> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+
+                        <!-- SCAN IMAGES BUTTONS -->
+                        <button type="button" id="scan-images-button-container" class="clickable">
+                                <img src="../static/icons/scan_icon.png" class="scan-images-icon">
+                                <div class="scan-images-button-text">SCAN PHOTOS</div>
+                        </button>
+                        <div id="loading-container" hidden>
+                            <div id="loading-bar-container">
+                                <div id="loading-bar"></div>
+                            </div>
+                            <p id="loading-text">Loading...</p>
+                        </div>
+                    </div>
+                    <div id="match-image-section">
+                        <div id="match-images-container" class="match-images-container">
+                            <div id="match-images-starting" class="match-images-starting">
+                                <img src="../static/icons/multiple_images.png" class="picture", style="width: 40px; margin: 0;">
+                                <p class="match-image-starting-text">
+                                    Your results will appear here<br>Upload a reference photo and group photos to get started
+                                </p>
+                            </div>
+                            <div id="match-images-after-scanning" class="match-images-after-scanning" hidden>
+                                <div class="match-image-attributes">
+                                    <div id="number-photos-scanned-attribute" class="match-image-attribute-container">
+                                        <!-- <p class="number-attribute">50</p> -->
+                                        <!-- <p class="title-attribute">PHOTOS SCANNED</p> -->
+                                    </div>
+                                    <div id="match-image-attribute-container" class="match-image-attribute-container">
+                                        <!-- <p class="number-attribute">50</p> -->
+                                        <!-- <p class="title-attribute">YOU WERE FOUND</p> -->
+                                    </div>
+                                    <div id="non-match-image-attribute-container" class="match-image-attribute-container">
+                                        <!-- <p class="number-attribute">50</p> -->
+                                        <!-- <p class="title-attribute">NOT PRESENT</p> -->
+                                    </div>
+                                </div>
+                                <div class="matched-photos-container">
+                                    <div id="matched-photos-title" class="matched-photos-title">
+                                        <img class="matched-photos-title-icon picture" src="../static/icons/checkmark.png">
+                                        <p class="paragraph-text" style="font-size: 15px; color: #B8D0C0;">YOU'RE IN THESE PHOTOS</p>
+                                    </div>
+                                    <div id="matched-photos-gallery" class="matched-photos-gallery">
+                                        <!-- 
+
+                                        EXAMPLE CELL
+
+                                        <div class="cell">
+                                            <img src="Noah4Group0.jpg">
+                                            <p class="overlay">P101.JPG</p>
+                                        </div> 
+
+                                        -->
+                                        
+                                    </div>
+                                    <div id="non-matched-photos-title" class="non-matched-photos-title">
+                                        <img class="non-matched-photos-title-icon" src="../static/icons/x_icon.png">
+                                        <p class="paragraph-text" style="font-size: 15px; color: #8F8F8F;">NOT IN THESE</p>
+                                    </div>
+                                    <div id="non-matched-photos-gallery" class="non-matched-photos-gallery">
+
+                                        <!-- 
+
+                                        EXAMPLE CELL
+
+                                        <img class="non-matched-photo" style="opacity: 50% ;" src="Noah4Group0.jpg"> 
+                                        
+                                        -->
+                                        <!-- <img class="non-matched-photo" style="opacity: 50% ;" src="Noah4Group0.jpg"> 
+                                        <img class="non-matched-photo" style="opacity: 50% ;" src="Noah4Group0.jpg"> 
+                                        <img class="non-matched-photo" style="opacity: 50% ;" src="Noah4Group0.jpg"> 
+                                        <img class="non-matched-photo" style="opacity: 50% ;" src="Noah4Group0.jpg"> 
+                                        <img class="non-matched-photo" style="opacity: 50% ;" src="Noah4Group0.jpg"> 
+                                        <img class="non-matched-photo" style="opacity: 50% ;" src="Noah4Group0.jpg"> 
+                                        <img class="non-matched-photo" style="opacity: 50% ;" src="Noah4Group0.jpg"> 
+                                        <img class="non-matched-photo" style="opacity: 50% ;" src="Noah4Group0.jpg"> 
+                                        <img class="non-matched-photo" style="opacity: 50% ;" src="Noah4Group0.jpg"> 
+                                        <img class="non-matched-photo" style="opacity: 50% ;" src="Noah4Group0.jpg"> 
+                                        <img class="non-matched-photo" style="opacity: 50% ;" src="Noah4Group0.jpg"> 
+                                        <img class="non-matched-photo" style="opacity: 50% ;" src="Noah4Group0.jpg"> 
+                                        <img class="non-matched-photo" style="opacity: 50% ;" src="Noah4Group0.jpg"> 
+                                        <img class="non-matched-photo" style="opacity: 50% ;" src="Noah4Group0.jpg"> 
+                                        <img class="non-matched-photo" style="opacity: 50% ;" src="Noah4Group0.jpg"> 
+                                        <img class="non-matched-photo" style="opacity: 50% ;" src="Noah4Group0.jpg"> 
+                                        <img class="non-matched-photo" style="opacity: 50% ;" src="Noah4Group0.jpg"> 
+                                        <img class="non-matched-photo" style="opacity: 50% ;" src="Noah4Group0.jpg"> 
+                                        <img class="non-matched-photo" style="opacity: 50% ;" src="Noah4Group0.jpg"> 
+                                        <img class="non-matched-photo" style="opacity: 50% ;" src="Noah4Group0.jpg"> 
+                                        <img class="non-matched-photo" style="opacity: 50% ;" src="Noah4Group0.jpg"> 
+                                        <img class="non-matched-photo" style="opacity: 50% ;" src="Noah4Group0.jpg"> 
+                                        <img class="non-matched-photo" style="opacity: 50% ;" src="Noah4Group0.jpg"> 
+                                        <img class="non-matched-photo" style="opacity: 50% ;" src="Noah4Group0.jpg">  -->
+                                    </div>
+
+                                    <button type="button" id="reset-button-container" class="clickable">
+                                        <div class="reset-button-text">RESET</div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+    <script src="static/script.js"></script>
+</html>
